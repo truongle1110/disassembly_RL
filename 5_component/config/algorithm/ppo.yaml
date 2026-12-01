@@ -1,0 +1,50 @@
+# Run mode
+# run_mode = 1 -> training
+# run_mode = 0 -> evaluating
+run_mode: 1
+
+gpu: 'cuda'
+
+is_structural_dependence: True
+
+n_steps_training: 1000000
+buffer_capacity: 1
+batch_size: 1
+discount_factor: 0.99
+episode_len_train: 1000
+grad_norm_clip: 1.0
+reward_normalization: 100.0
+
+# Unused in PPO (kept for base-agent compatibility)
+epsilon_start: 0.0
+epsilon_end: 0.0
+epsilon_anneal_time: 1
+target_update_freq: 1
+policy_update_freq: 1
+
+# Learning rate (lr)
+lr_start: 0.0005
+lr_end: 0.00005
+lr_step_size: 50000
+lr_decay_constant: 0.5
+
+# PPO
+policy_conf: [256, 256]
+value_conf: [256, 256]
+ppo_rollout_steps: 2048
+ppo_epochs: 10
+ppo_mini_batch_size: 256
+ppo_clip_epsilon: 0.2
+ppo_value_loss_coef: 0.5
+ppo_entropy_coef: 0.01
+gae_lambda: 0.95
+
+log_freq: 1000
+
+# Evaluation
+n_runs: 1
+episode_len_eval: 5000
+
+# Path for saving data
+path_log: 'data/ppo'
+path_model: 'C:/Users/Huu Truong Le/Desktop/CODING/disassembly_code_modified_2/saved_models/ppo'

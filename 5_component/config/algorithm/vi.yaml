@@ -1,0 +1,21 @@
+﻿# Run mode
+# run_mode = 1 -> training
+# run_mode = 0 -> evaluating
+run_mode: 1
+
+is_structural_dependence: True
+
+discount_factor: 0.99
+estimation_accuracy: 0.001
+max_iterations: 10000
+# 0 disables augmented counters and uses the one-step VI baseline.
+max_structural_updates: 2
+# Prevent accidental construction of impractically large tabular state spaces.
+max_augmented_states: 10000000
+
+# Evaluation
+n_runs: 5
+n_interactions: 5000
+
+# Path for saving data
+path_log: 'data/vi'

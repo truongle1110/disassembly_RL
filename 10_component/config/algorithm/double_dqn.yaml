@@ -1,0 +1,43 @@
+# Run mode
+# run_mode = 1 -> training
+# run_mode = 0 -> evaluating
+run_mode: 0
+
+gpu: 'cuda'
+
+is_structural_dependence: True
+
+n_steps_training: 2500000
+buffer_capacity: 300000
+batch_size: 128
+discount_factor: 0.99
+episode_len_train: 1000
+grad_norm_clip: 1.0
+reward_normalization: 100.0
+
+# Exploration
+epsilon_start: 0.5
+epsilon_end: 0.05
+epsilon_anneal_time: 300000
+
+# Learning rate (lr)
+lr_start: 0.004
+lr_end: 0.00025
+lr_step_size: 50000
+lr_decay_constant: 0.5
+
+# Network
+net_conf: [256, 256, 128]
+
+target_update_freq: 20000
+policy_update_freq: 4
+log_freq: 1000
+lazy_mask_cache_size: 81920
+
+# Evaluation
+n_runs: 1
+episode_len_eval: 5000
+
+# Path for saving data
+path_log: 'data/double_dqn'
+path_model: 'saved_models/double_dqn'
